@@ -143,6 +143,9 @@ dl.n4 dt{font-size:13px;color:var(--m)}dl.n4 dd{margin:0;font-size:24px;line-hei
 <div id="jav" role="status" aria-live="polite"></div>
 <div id="d3" hidden></div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
+<script>(()=>{const p=t=>{const u=document.getElementById('uc');u.textContent=t;u.style.maxWidth='300px';u.style.textAlign='center'};let g=null;try{const c=document.createElement('canvas');g=c.getContext('webgl2')||c.getContext('webgl');g&&g.getExtension('WEBGL_lose_context')?.loseContext()}catch(e){}
+if(!g){window.bezGL=1;p('Karta se ne može nacrtati jer je u ovom pregledniku isključeno grafičko ubrzanje (WebGL). Uključi ga u postavkama ili otvori drugi preglednik.')}
+addEventListener('error',e=>{if(!window.gotovo&&!window.bezGL&&!document.getElementById('uc').hidden)p('Karta se nije učitala. Provjeri internet i osvježi stranicu.')},true);addEventListener('unhandledrejection',e=>{if(!window.gotovo&&!window.bezGL&&!document.getElementById('uc').hidden)p('Karta se nije učitala. Provjeri internet i osvježi stranicu.')})})()</script>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
 <script type="module" src="stil.js"></script>
 <script type="module" src="karta.js"></script>

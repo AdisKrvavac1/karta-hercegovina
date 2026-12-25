@@ -65,3 +65,8 @@ open(D+'karta.js','w').write(k)
 
 s=open(D+'stil.js').read();q="'icon-allow-overlap':true,'icon-anchor':'bottom'";assert s.count(q)==1
 open(D+'stil.js','w').write(s.replace(q,"'icon-allow-overlap':true,'icon-ignore-placement':true,'icon-anchor':'bottom'"))
+h=open(D+'index.html').read();q='<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1';assert h.count(q)==1
+open(D+'index.html','w').write(h.replace(q,"""<script>(()=>{const p=t=>{const u=document.getElementById('uc');u.textContent=t;u.style.maxWidth='300px';u.style.textAlign='center'};let g=null;try{const c=document.createElement('canvas');g=c.getContext('webgl2')||c.getContext('webgl');g&&g.getExtension('WEBGL_lose_context')?.loseContext()}catch(e){}
+if(!g){window.bezGL=1;p('Karta se ne može nacrtati jer je u ovom pregledniku isključeno grafičko ubrzanje (WebGL). Uključi ga u postavkama ili otvori drugi preglednik.')}
+addEventListener('error',e=>{if(!window.gotovo&&!window.bezGL&&!document.getElementById('uc').hidden)p('Karta se nije učitala. Provjeri internet i osvježi stranicu.')},true);addEventListener('unhandledrejection',e=>{if(!window.gotovo&&!window.bezGL&&!document.getElementById('uc').hidden)p('Karta se nije učitala. Provjeri internet i osvježi stranicu.')})})()</script>
+"""+q))
