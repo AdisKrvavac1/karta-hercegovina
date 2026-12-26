@@ -1,6 +1,6 @@
 // Rad bez interneta: ljuska aplikacije, slike i preuzeti dijelovi karte
-const LJ='ljuska-5',ML='https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl';
-const L=['./','izgled.css','karta.js','nav.js','stil.js','spremnik.js','offline.js','vrijeme.js','snimanje.js','stranice.js','zajednica.js','ture.json','trazi.json','paketi.json','inter-latin.woff2','inter-latin-ext.woff2','manifest.webmanifest','uvod-u.webp','uvod-s.webp','ma-karta.webp','ma-snimak.webp',ML+'.css',ML+'.js'];
+const LJ='ljuska-6',ML='https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl';
+const L=['./','izgled.css','karta.js','nav.js','stil.js','spremnik.js','offline.js','vrijeme.js','snimanje.js','stranice.js','zajednica.js','ture.json','trazi.json','paketi.json','inter-latin.woff2','inter-latin-ext.woff2','manifest.webmanifest','uvod-u.webp','uvod-s.webp','ma-karta.webp','ma-detaljna.webp','ma-snimak.webp',ML+'.css',ML+'.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(LJ).then(c=>c.addAll(L.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('ljuska-')&&n!=LJ).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 const mreza=async(q,kljuc)=>{const c=await caches.open(LJ);try{const r=await fetch(q);if(r.ok)c.put(kljuc,r.clone());return r}catch(e){const r=await c.match(kljuc);if(r)return r;throw e}};

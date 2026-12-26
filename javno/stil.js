@@ -3,6 +3,8 @@ const R=['Inter Regular'],B=['Inter Bold'],P=['Inter SemiBold'],I=['Inter Italic
 const z=(...a)=>['interpolate',['exponential',1.5],['zoom'],...a],zl=(...a)=>['interpolate',['linear'],['zoom'],...a],g=k=>['get',k],eq=(k,v)=>['==',['get',k],v],ima=k=>['has',k];
 const V=(id,sl,type,o)=>({id,type,source:'v','source-layer':sl,...o});
 const HB='#fffdf4';
+// boja rute i njen rub
+export const ZEL='#5fdc55',ZER='#17512b';
 // ikone: 24x24 putanje, bijelo na boji
 export const IK={dom:['#8c3b1f','M4 12l8-7 8 7v8h-5v-5H9v5H4z'],skl:['#8c3b1f','M12 5l9 14h-5l-4-7-4 7H3z'],izv:['#1f78b4','M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z'],vid:['#3b6e47','M12 6c5 0 8 4 9.500 6-1.500 2-4.500 6-9.500 6S4 14 2.500 12C4 10 7 6 12 6zm0 2.800a3.200 3.200 0 1 0 0 6.400 3.200 3.200 0 0 0 0-6.400z'],pec:['#5b4a3c','M3 19C4 10 7 5 12 5s8 5 9 14h-5c0-5-1-8-4-8s-4 3-4 8z'],sed:['#5b4a3c','M3 7c3 0 5 8 9 8s6-8 9-8v3c-3 0-5 8-9 8s-6-8-9-8z'],
 put:['#3b6e47','M11 3h2v3h6l3 2.500-3 2.500h-6v10h-2V11H4V6h7z'],pen:['#7a4aa0','M13 3a2.200 2.200 0 1 1 0 4.400A2.200 2.200 0 0 1 13 3zM6 5l4 5 5-1 4-4 1.500 1.500L16 12l-1 4 3 5h-2.500L12 16l-3 5H6.500L10 14 4.500 6.500z'],kam:['#3b6e47','M12 4l9.500 16H14l-2-4-2 4H2.500z'],par:['#2f62b5','M8 4h5.500a4.700 4.700 0 0 1 0 9.500H11V20H8zm3 2.800v4h2.300a2 2 0 0 0 0-4z'],smj:['#a03e7a','M3 6h2v7h16v6h-2v-3H5v3H3zm3.500 1.500h4V12h-4zM12 8h6a3 3 0 0 1 3 3v1h-9z'],hra:['#c2571a','M6 3h1.300v6H8.500V3h1.300v6H11V3h1v7a3 3 0 0 1-2 2.800V21H8v-8.200A3 3 0 0 1 6 10zm9.500 0C18 4 19 7 19 11v3h-2v7h-2z'],kaf:['#c2571a','M4 7h13v2h1a3 3 0 0 1 0 6h-1.500A5 5 0 0 1 12 18H9a5 5 0 0 1-5-5zm13 4v2h1a1 1 0 0 0 0-2zM4 19.500h13V21H4z'],
@@ -18,6 +20,8 @@ export function ikone(m){const r=3,kr=(c,d,k=20)=>{const e=document.createElemen
  t('str',10,6,x=>{x.strokeStyle='#7a6f60';x.lineWidth=1.300;x.beginPath();x.moveTo(1,3);x.lineTo(9,3);x.moveTo(6,.8);x.lineTo(9,3);x.lineTo(6,5.200);x.stroke()});
  const st=(n,b,o)=>{const e=document.createElement('canvas');e.width=22*2;e.height=16*2;const x=e.getContext('2d');x.scale(2,2);x.fillStyle=o;x.beginPath();x.roundRect(0,0,22,16,3.500);x.fill();x.fillStyle=b;x.beginPath();x.roundRect(1.200,1.200,19.600,13.600,2.600);x.fill();m.addImage(n,x.getImageData(0,0,44,32),{pixelRatio:2,stretchX:[[10,34]],stretchY:[[8,24]],content:[8,4,36,28]})};
  st('z-plava','#2f62b5','#fff');st('z-zelena','#2a7a4e','#fff');st('z-bijela','#fff','#7a6f60');st('z-crvena','#d32f27','#fff');
+ t('vrh2',13,11,x=>{x.beginPath();x.moveTo(6.500,1.600);x.lineTo(11.600,9.600);x.lineTo(1.400,9.600);x.closePath();x.lineJoin='round';x.strokeStyle='#f1f4ea';x.lineWidth=2.400;x.stroke();x.fillStyle='#7a644c';x.fill()});
+ t('smjer',20,12,x=>{x.beginPath();x.roundRect(1,1,18,10,5);x.fillStyle='#fff';x.fill();x.strokeStyle=ZER;x.lineWidth=1.400;x.stroke();x.beginPath();x.moveTo(6,6);x.lineTo(14,6);x.moveTo(11.200,3.400);x.lineTo(14,6);x.lineTo(11.200,8.600);x.lineCap=x.lineJoin='round';x.lineWidth=1.500;x.stroke()});
  // uzorci
  const u=(n,w,h,f)=>{const e=document.createElement('canvas');e.width=w*2;e.height=h*2;const x=e.getContext('2d');x.scale(2,2);f(x);m.addImage(n,x.getImageData(0,0,w*2,h*2),{pixelRatio:2})};
  u('u-vin',12,12,x=>{x.strokeStyle='#8a9a52';x.lineWidth=1;for(const[a,b]of[[3,3],[9,9]]){x.beginPath();x.moveTo(a,b-2);x.lineTo(a,b+2);x.moveTo(a-1.500,b-1);x.lineTo(a+1.500,b-1);x.stroke()}});
@@ -29,9 +33,11 @@ const PB=['match',g('c'),1,'#ef9a53',2,'#f3a95f',3,'#f8c86a',4,'#fbe08a',7,'#efe
 const sir=(a,b,c,d)=>z(9,['match',g('c'),[1,2],a*.5,3,a*.35,.2],12,['match',g('c'),[1,2],a,3,b,4,c,5,d,d*.6],15,['match',g('c'),[1,2],a*2.6,3,b*2.7,4,c*2.8,5,d*2.9,6,d*2.700,7,d*2.200,d*1.700],18,['match',g('c'),[1,2],a*8,3,b*8.500,4,c*9,5,d*10,6,d*9.500,7,d*7,d*6]);
 const PX=sir(3.2,2.7,2.2,1.5),PXO=sir(4.6,4.1,3.5,2.6);
 const jest=['any',eq('m',1),eq('k','f')];
+const IZV='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Copernicus DEM (ESA/Airbus), Sentinel‑2 2025';
 export function stil(){const S=[
  {id:'pozadina',type:'background',paint:{'background-color':'#f3f0e2'}},
- {id:'podloga',type:'raster',source:'p',paint:{'raster-fade-duration':150,'raster-contrast':.04,'raster-opacity':zl(14.4,1,16.2,.62)}},
+ {id:'podloga',type:'raster',source:'p',layout:{visibility:'none'},paint:{'raster-fade-duration':150,'raster-contrast':.04,'raster-opacity':zl(14.4,1,16.2,.62)}},
+ {id:'mirna',type:'raster',source:'b',paint:{'raster-fade-duration':150}},
  {id:'snimak',type:'raster',source:'s',layout:{visibility:'none'},paint:{'raster-fade-duration':150}},
  V('zemlja','zemlja','fill',{filter:['!',['in',g('k'),['literal',['zas','vojno','min','sti','sip','baz']]]],paint:{'fill-color':['match',g('k'),'nas','#e9ddd3','ind','#ddd8dc','gro','#cfdcc8','vin','#e6ecc4','voc','#dcebc0','njv','#f2ebc6','liv','#e0eebf','kam','#d8d3cb','par','#c6e2b4','ter','#b5dba9','pij','#f0e3b4','moc','#cfe4e4','apr','#dcd9e0','pis','#bcb9c4','trg','#ece4dc','#e8e4da'],'fill-opacity':zl(11,.45,15,.62)}}),
  V('zemlja-u','zemlja','fill',{minzoom:14,filter:['in',g('k'),['literal',['vin','voc','gro','moc']]],paint:{'fill-pattern':['match',g('k'),'vin','u-vin','voc','u-voc','moc','u-moc','u-gro'],'fill-opacity':.8}}),
@@ -71,13 +77,13 @@ export function stil(){const S=[
  V('mar4','staza','line',{filter:['all',['!=',g('k'),'f'],['>=',['coalesce',g('sac'),0],4]],paint:{'line-color':'#111','line-width':z(10,1,13,2.200,16,3.600),'line-dasharray':[.8,1.300]}}),
  V('fer','staza','line',{filter:eq('k','f'),paint:{'line-color':'#8a1f8f','line-width':z(10,1.200,13,2.600,16,4.500),'line-dasharray':[1,.8]}}),
  V('dod','staza','line',{paint:{'line-color':'#000','line-opacity':0,'line-width':18}}),
- {id:'t-sve',type:'line',source:'ture',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#ff7a00','line-width':z(9,1.500,13,4.500,16,8),'line-opacity':.0}},
- {id:'t-o',type:'line',source:'izb',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#1b1c17','line-width':z(9,5,13,8,17,13)}},
- {id:'t-i',type:'line',source:'izb',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['match',g('v'),'zracno','#ffffff','#ff7a00'],'line-width':z(9,3,13,5,17,9)}},
- {id:'t-pro',type:'line',source:'prod',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#ff7a00','line-width':z(9,3,13,5,17,9)}},
- {id:'t-trag',type:'line',source:'trag',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#ff7a00','line-width':z(9,1.500,14,2.500,17,4)}},
+ {id:'t-sve',type:'line',source:'ture',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':ZEL,'line-width':z(9,1.500,13,4.500,16,8),'line-opacity':.0}},
+ {id:'t-o',type:'line',source:'izb',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':ZER,'line-width':z(9,5,13,8,17,13)}},
+ {id:'t-i',type:'line',source:'izb',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['match',g('v'),'zracno','#ffffff',ZEL],'line-width':z(9,3,13,5.200,17,9)}},
+ {id:'t-pro',type:'line',source:'prod',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':ZEL,'line-width':z(9,3,13,5,17,9)}},
+ {id:'t-trag',type:'line',source:'trag',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#148a3c','line-width':z(9,1.500,14,2.500,17,4)}},
  {id:'t-nat',type:'line',source:'natrag',paint:{'line-color':'#c3261b','line-width':4,'line-dasharray':[1.500,1.200]}},
- {id:'t-s',type:'symbol',source:'izb',minzoom:12,layout:{'symbol-placement':'line','symbol-spacing':90,'icon-image':'str','icon-size':1.300}},
+ {id:'t-s',type:'symbol',source:'izb',minzoom:12,layout:{'symbol-placement':'line','symbol-spacing':130,'icon-image':'smjer','icon-size':zl(12,.8,15,1.1)}},
  V('izo-n','izo','symbol',{minzoom:13.2,filter:eq('m',1),layout:{'symbol-placement':'line','symbol-spacing':360,'text-field':['to-string',g('h')],'text-font':R,'text-size':10.500},paint:{'text-color':'#8a5526','text-halo-color':'#f6f3e6','text-halo-width':1.400}}),
  V('tok-n','tok','symbol',{minzoom:12,filter:ima('n'),layout:{'symbol-placement':'line','symbol-spacing':320,'text-field':g('n'),'text-font':I,'text-size':zl(12,11.500,16,15),'text-letter-spacing':.04,'text-offset':[0,.8]},paint:{'text-color':'#1b6a99','text-halo-color':'#eef6fa','text-halo-width':1.300}}),
  V('zgrada-n','zgrada','symbol',{minzoom:17.3,filter:ima('br'),layout:{'text-field':['to-string',g('br')],'text-font':R,'text-size':10.500},paint:{'text-color':'#7d6656','text-halo-color':'#efe6dc','text-halo-width':1}}),
@@ -97,5 +103,19 @@ export function stil(){const S=[
  {id:'t-poc',type:'symbol',source:'poc',layout:{'icon-image':['match',g('v'),'pjes','p-pjes','bicikl','p-bicikl','voda','p-voda','p-vino'],'icon-size':zl(9,.7,13,1),'icon-allow-overlap':true,'icon-ignore-placement':true,'icon-anchor':'bottom'}},
  {id:'t-cp',type:'circle',source:'cp',paint:{'circle-radius':z(10,3.500,15,7),'circle-color':'#fff','circle-stroke-color':'#1b1c17','circle-stroke-width':2.500}},
  {id:'t-cpn',type:'symbol',source:'cp',minzoom:10.5,layout:{'text-field':g('n'),'text-font':B,'text-size':13,'text-anchor':'left','text-offset':[.9,0],'text-max-width':9,'text-optional':true},paint:{'text-color':'#1b1c17','text-halo-color':'#fff','text-halo-width':2}}
- ];return{version:8,sources:{p:{type:'raster',tiles:['k://p/{z}/{x}/{y}'],tileSize:512,minzoom:7,maxzoom:14,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Copernicus DEM (ESA/Airbus), Sentinel‑2 2025'},s:{type:'raster',tiles:['k://s/{z}/{x}/{y}'],tileSize:512,minzoom:7,maxzoom:13},n:{type:'raster',tiles:['k://n/{z}/{x}/{y}'],tileSize:512,minzoom:7,maxzoom:13},v:{type:'vector',tiles:['k://v/{z}/{x}/{y}'],minzoom:7,maxzoom:14},ture:{type:'geojson',data:P0},izb:{type:'geojson',data:P0},cp:{type:'geojson',data:P0},poc:{type:'geojson',data:P0},prod:{type:'geojson',data:P0},trag:{type:'geojson',data:P0},natrag:{type:'geojson',data:P0}},layers:S}}
+ ];return{version:8,sources:{b:{type:'raster',tiles:['k://b/{z}/{x}/{y}'],tileSize:512,minzoom:7,maxzoom:14,attribution:IZV},p:{type:'raster',tiles:['k://p/{z}/{x}/{y}'],tileSize:512,minzoom:7,maxzoom:14,attribution:IZV},s:{type:'raster',tiles:['k://s/{z}/{x}/{y}'],tileSize:512,minzoom:7,maxzoom:13},n:{type:'raster',tiles:['k://n/{z}/{x}/{y}'],tileSize:512,minzoom:7,maxzoom:13},v:{type:'vector',tiles:['k://v/{z}/{x}/{y}'],minzoom:7,maxzoom:14},ture:{type:'geojson',data:P0},izb:{type:'geojson',data:P0},cp:{type:'geojson',data:P0},poc:{type:'geojson',data:P0},prod:{type:'geojson',data:P0},trag:{type:'geojson',data:P0},natrag:{type:'geojson',data:P0}},layers:S}}
+// ---- izgledi: 'karta' (mirna, glavna), 'detaljna' (osnovni stil iznad) i 'snimak'. Svaki je spisak razlika od osnovnog stila
+const HAL='#f1f4ea',TT='#3b3f35',VOD='#2f77a3',izoB=c=>({'izo':{paint:{'line-color':c}},'izo-10':{paint:{'line-color':c}},'izo-100':{paint:{'line-color':c}}});
+const IZG={detaljna:{},snimak:{...izoB('#ffe9c4'),pje:{paint:{'line-color':'#ffffff'}}},karta:{
+ pozadina:{paint:{'background-color':'#e6ebdc'}},zemlja:{paint:{'fill-opacity':zl(11,.15,15,.4)}},
+ izo:{paint:{'line-color':'#87957b','line-width':z(12.6,.4,16,.8),'line-opacity':zl(12.6,.22,14,.42)}},'izo-10':{paint:{'line-color':'#87957b','line-opacity':.28}},'izo-100':{paint:{'line-color':'#76866a','line-width':z(11,.4,14,.9,17,1.4),'line-opacity':zl(11.2,.2,13,.55)}},'izo-n':{paint:{'text-color':'#5f6c54','text-halo-color':HAL}},
+ voda:{paint:{'fill-color':'#a8d6ee'}},'voda-o':{paint:{'line-color':'#7dbbdc'}},tok:{paint:{'line-color':'#79b9dc'}},'tok-p':{paint:{'line-color':'#79b9dc'}},'tok-n':{paint:{'text-color':VOD,'text-halo-color':HAL}},'voda-n':{paint:{'text-color':VOD,'text-halo-color':HAL}},
+ litica:{paint:{'line-color':'#74756c'}},'litica-z':{paint:{'icon-opacity':.7}},zas:{paint:{'line-color':'#6fa56f','line-width':1.5,'line-opacity':.45,'line-dasharray':[4,3]}},
+ 'put-o':{paint:{'line-color':'#b4b5a8'}},'put-tu':{paint:{'line-color':'#b4b5a8'}},put:{paint:{'line-color':['match',g('c'),1,'#f6d488',2,'#f8dc9a',3,'#fbe7b4',4,'#fdf3d3','#ffffff']}},zgrada:{paint:{'fill-color':'#d9d8d0'}},'zgrada-o':{paint:{'line-color':'#bbbab0'}},
+ 'trak-o':{paint:{'line-color':'#a7a99b','line-width':z(12,1,14,2.6,17,6)}},trak:{paint:{'line-color':'#ffffff'}},'trak-c':{paint:{'line-color':'#a7a99b'}},pje:{paint:{'line-color':'#5d6155','line-width':z(13,.9,15,1.4,18,2.6),'line-dasharray':[3,2]}},
+ 'mar-o':{paint:{'line-opacity':.7,'line-width':z(10,1.4,13,3.2,16,5.5)}},mar1:{paint:{'line-color':'#cf4a35','line-width':z(10,.8,13,1.6,16,2.9)}},mar2:{paint:{'line-color':'#cf4a35','line-width':z(10,.8,13,1.6,16,2.9)}},mar3:{paint:{'line-color':'#b3261e','line-width':z(10,.8,13,1.7,16,3)}},'staza-n':{paint:{'text-color':['case',ima('m'),'#a03322',TT],'text-halo-color':HAL}},
+ vrh:{paint:{'text-color':'#4b3a29','text-halo-color':HAL},layout:{'icon-image':'vrh2','text-size':zl(10,10,13,11.5,16,14),'text-anchor':undefined,'text-offset':undefined,'text-variable-anchor':['bottom','top','left','right'],'text-radial-offset':.65,'text-padding':1,'text-field':['case',['all',ima('n'),ima('h')],['format',g('n'),{},'\n',{},['concat',['to-string',g('h')],' m'],{'font-scale':.94,'text-font':['literal',R]}],ima('n'),g('n'),ima('h'),['format',['concat',['to-string',g('h')],' m'],{'text-font':['literal',R]}],'']}},
+ ...Object.fromEntries(['selo','grad','sitno','oblik'].map(i=>[i,{paint:{'text-color':TT,'text-halo-color':HAL}}])),'poi-plan':{paint:{'text-halo-color':HAL}}}};
+let OSN,SAD_='detaljna';
+export function izgled(m,k){if(k==SAD_)return;OSN=OSN||Object.fromEntries(stil().layers.map(l=>[l.id,l]));const a=IZG[SAD_],b=IZG[k];for(const i of new Set([...Object.keys(a),...Object.keys(b)]))for(const[v,f]of[['paint','setPaintProperty'],['layout','setLayoutProperty']])for(const q of new Set([...Object.keys(a[i]?.[v]||{}),...Object.keys(b[i]?.[v]||{})])){const n=b[i]?.[v];m[f](i,q,n&&q in n?n[q]:OSN[i][v]?.[q])}SAD_=k}
 export const P0={type:'FeatureCollection',features:[]};
