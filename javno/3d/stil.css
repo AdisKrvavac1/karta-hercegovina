@@ -43,7 +43,7 @@
 #d3 .v{position:absolute;left:0;top:0;font-size:13px;line-height:1.15;font-weight:600;color:var(--t);text-align:center;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 7px #fff,0 0 12px #fff;transition:opacity .25s;will-change:transform}
 #d3 .v span{display:block;font-weight:500;font-variant-numeric:tabular-nums}
 #d3 .v::after{content:"";display:block;width:6px;height:6px;margin:3px auto 0;background:#fff;transform:rotate(45deg);box-shadow:0 0 0 2px #1b1c17}
-#d3 .v.r::after{width:10px;height:10px;border-radius:50%;background:#ff8b1a}
+#d3 .v.r::after{width:10px;height:10px;border-radius:50%;background:#5fdc55}
 #d3 #ploca h2{margin:0;font-size:24px;line-height:1.12;font-weight:500;letter-spacing:-.03em}
 #d3 #ploca p{margin:6px 0 0;font-size:14px;color:var(--m)}#d3 #ploca #rnap{color:var(--t);margin-top:10px}
 #d3 #uzivo{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:10px;font-variant-numeric:tabular-nums;font-weight:600}
