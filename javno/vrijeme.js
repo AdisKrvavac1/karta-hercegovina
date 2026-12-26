@@ -1,0 +1,11 @@
+// Prognoza za početak ture (MET Norway) i izlazak i zalazak sunca
+const K='prognoza1:';
+export async function prognoza([lo,la],h){const k=K+lo.toFixed(2)+','+la.toFixed(2);try{const s=JSON.parse(sessionStorage.getItem(k));if(s&&Date.now()-s.t<36e5)return s.d}catch(e){}
+ const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${la.toFixed(3)}&lon=${lo.toFixed(3)}&altitude=${Math.round(h)}`);if(!r.ok)throw Error('prognoza');const d=sredi(await r.json());try{sessionStorage.setItem(k,JSON.stringify({t:Date.now(),d}))}catch(e){}return d}
+const dan=t=>new Date(t).toLocaleDateString('sv');
+export function sredi(j){const D=new Map();for(const s of j.properties.timeseries){const k=dan(s.time),i=s.data.instant.details,h=new Date(s.time).getHours();let d=D.get(k);if(!d)D.set(k,d={k,lo:99,hi:-99,v:0,mm:0,z:null,zh:99});d.lo=Math.min(d.lo,i.air_temperature);d.hi=Math.max(d.hi,i.air_temperature);d.v=Math.max(d.v,i.wind_speed);const p=s.data.next_1_hours||s.data.next_6_hours;if(p){d.mm+=p.details?.precipitation_amount||0;const u=Math.abs(h-12);if(p.summary?.symbol_code&&u<d.zh){d.zh=u;d.z=p.summary.symbol_code}}}
+ return[...D.values()].filter(d=>d.z).slice(0,6)}
+const NAZ=[[/thunder/,'Grmljavina','grm'],[/snow/,'Snijeg','sni'],[/sleet/,'Susnježica','sni'],[/rain/,'Kiša','kis'],[/fog/,'Magla','obl'],[/^cloudy/,'Oblačno','obl'],[/partly/,'Djelimično oblačno','pol'],[/fair/,'Pretežno vedro','pol'],[/clear/,'Vedro','sun']];
+export const znak=z=>{const n=NAZ.find(([r])=>r.test(z));return n?[n[1],n[2]]:['Promjenjivo','pol']};
+// NOAA, tačnost oko jedne minute
+export function sunce([lo,la],d=new Date()){const r=Math.PI/180,n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/864e5),g=2*Math.PI/365*(n-.5),e=229.18*(.000075+.001868*Math.cos(g)-.032077*Math.sin(g)-.014615*Math.cos(2*g)-.040849*Math.sin(2*g)),k=.006918-.399912*Math.cos(g)+.070257*Math.sin(g)-.006758*Math.cos(2*g)+.000907*Math.sin(2*g)-.002697*Math.cos(3*g)+.00148*Math.sin(3*g),c=Math.acos(Math.cos(90.833*r)/(Math.cos(la*r)*Math.cos(k))-Math.tan(la*r)*Math.tan(k))/r,t=m=>new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())+m*6e4);return[t(720-4*(lo+c)-e),t(720-4*(lo-c)-e)]}

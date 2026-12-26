@@ -119,11 +119,11 @@ c=mix(vec3(dot(c,vec3(.21,.72,.07))),c,1.25)*1.3;
 #if NIVO>=0
  if(rOn>.01){vec2 q=(wp.xz-rB.xy)/rB.zw,q2=(wp.xz-rB2.xy)/rB2.zw;bool u=q.x>0.&&q.y>0.&&q.x<1.&&q.y<1.;
   if(u||(q2.x>0.&&q2.y>0.&&q2.x<1.&&q2.y<1.)){vec2 e=u?textureLod(rT,q,0.).rg:textureLod(rT2,q2,0.).rg;float a=clamp(D*rPx*4.6,2.6,u?40.:260.),b=a+max(a*.38,.7),w=max(D*rPx*1.2,.02);
-      vec3 k=mix(vec3(.039,.482,.878),vec3(.024,.137,.263),smoothstep(-.0012,.0012,rP-e.y));
+      vec3 k=mix(vec3(1.,.478,0.),vec3(.106,.110,.090),smoothstep(-.0012,.0012,rP-e.y));
    o.rgb=mix(o.rgb,vec3(1.),.95*rOn*(1.-smoothstep(b-w,b+w,e.x)));
    o.rgb=mix(o.rgb,k,rOn*(1.-smoothstep(a-w,a+w,e.x)));
    float m=distance(wp.xz,rM.xy),R=clamp(D*rPx*11.,5.,600.)*rM.z,mw=max(D*rPx*1.2,.05);
-   if(R>1.){o.rgb=mix(o.rgb,vec3(.024,.137,.263),1.-smoothstep(R-mw,R+mw,m));o.rgb=mix(o.rgb,vec3(.980,.863,.071),1.-smoothstep(R*.68-mw,R*.68+mw,m));}}}
+   if(R>1.){o.rgb=mix(o.rgb,vec3(.106,.110,.090),1.-smoothstep(R-mw,R+mw,m));o.rgb=mix(o.rgb,vec3(1.),1.-smoothstep(R*.68-mw,R*.68+mw,m));}}}
 #endif
 }`;
 const NOF=`precision highp float;uniform highp sampler2D hT;uniform float N,P;out vec4 o;in vec2 u;
