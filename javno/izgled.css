@@ -212,22 +212,19 @@ dl.n4 dt{font-size:14px;line-height:1.4;color:var(--m)}dl.n4 dd{margin:0;font-si
 @media(max-width:350px){#tab a{font-size:10px}.rad{gap:5px}}
 #d3{position:fixed;inset:0;z-index:30;background:var(--pod)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-/* Uvodni ekran iz Tura: zora iza stvarnih obrisa planina, --u je napredak 0-1. Gasi se kad #uc postane skriven */
-#uvod{--u:0;--sx:57%;position:fixed;inset:0;z-index:40;overflow:hidden;background:linear-gradient(#1d0f06,#40220e 45%,#724019 75%,#9c5a22);transition:opacity .8s ease,visibility 0s .8s}
-#uvod>.zora{position:absolute;inset:0;background:radial-gradient(circle max(38vw,430px) at var(--sx) calc(100% - max(24vw,222px)),#fff0b0 0,#ffd06a 14%,#ffb065b0 34%,#e8895a55 62%,#e8895a00 100%),linear-gradient(#43240f,#9d5b22 48%,#fbca92 78%);opacity:var(--u)}
-#uvod>.zv{position:absolute;inset:0 0 45%;opacity:calc(.9 - var(--u))}#uvod .zv i{position:absolute;width:2px;height:2px;border-radius:2px;background:#fff;animation:zv 3.2s ease-in-out infinite alternate}
-@keyframes zv{from{opacity:.25}to{opacity:1}}
-#uvod .sl{position:absolute;left:50%;bottom:0;width:max(108vw,1000px);height:max(40.5vw,375px);max-height:72vh;margin-left:calc(max(108vw,1000px)/-2);will-change:transform;animation:pl 16s ease-in-out infinite alternate;transition:translate 1.3s cubic-bezier(.5,0,.7,.4)}
-#uvod .sl svg{display:block;width:100%;height:100%;overflow:visible}#uvod .sl path{fill:var(--f);stroke:none}
-#uvod .sl.a{--f:#894e1e;--p:.35%}#uvod .sl.b{--f:#593114;--p:0%}#uvod .sl.c{--f:#3f220e;--p:-.8%}#uvod .sl.d{--f:#261408;--p:-1.6%}
-@supports (color:color-mix(in oklab,red,blue)){#uvod .sl.a{--f:color-mix(in oklab,#703e19,#d1a679 calc(var(--u)*100%))}#uvod .sl.b{--f:color-mix(in oklab,#542e13,#905320 calc(var(--u)*100%))}#uvod .sl.c{--f:color-mix(in oklab,#3e210e,#633716 calc(var(--u)*100%))}}
-@keyframes pl{from{transform:translateX(calc(var(--p)*-1))}to{transform:translateX(var(--p))}}
-#uvod .mg{position:absolute;left:-30%;width:160%;bottom:0;height:max(13vw,120px);background:radial-gradient(38% 50% at 28% 60%,#ffd19455,#ffd19400),radial-gradient(34% 46% at 72% 52%,#ffd19444,#ffd19400);will-change:transform;animation:mg 19s ease-in-out infinite alternate}#uvod .ma{bottom:max(12vw,110px)}#uvod .mb{bottom:max(5vw,46px);animation-duration:14s;animation-direction:alternate-reverse}#uvod .mc{bottom:0}#uvod .md{display:none}
-@keyframes mg{from{transform:translateX(-9%)}to{transform:translateX(9%)}}
-#uvod .sl .r0,#uvod .sl .r1{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}#uvod .sl .r0{stroke:#fff5;stroke-dasharray:1 7}#uvod .sl .r1{stroke:#ff8b1a;stroke-width:4}
-#uvod .t{fill:#ff8b1a}#uvod .t circle+circle{stroke:#3a1f0d;stroke-width:4px}#uvod .t circle:first-child{opacity:.35;transform-origin:0 0;animation:pu 1.6s ease-out infinite}#uvod .t text{fill:#fff;stroke:#3a1f0dcc;stroke-width:5px;stroke-linejoin:round;paint-order:stroke;font:600 24px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-@keyframes pu{from{transform:scale(.5);opacity:.6}to{transform:scale(1.8);opacity:0}}
-#uvod h1{position:absolute;left:0;right:0;top:clamp(56px,15vh,170px);margin:0;padding:0 20px;text-align:center;color:#fff;font-size:clamp(40px,6.4vw,92px);font-weight:600;letter-spacing:-.05em;line-height:1;text-wrap:balance;text-shadow:0 2px 24px #3a1f0d99;animation:na .9s cubic-bezier(.2,.7,.2,1) both}@keyframes na{from{opacity:0;transform:translateY(14px)}}#uvod:has(#uc[hidden]){opacity:0;visibility:hidden;pointer-events:none}#uvod:has(#uc[hidden]) .sl.a{translate:0 6%}#uvod:has(#uc[hidden]) .sl.b{translate:0 16%}#uvod:has(#uc[hidden]) .sl.c{translate:0 34%}#uvod:has(#uc[hidden]) .sl.d{translate:0 60%}
-@media (max-width:700px){#uvod{--sx:62%}#uvod .sl{margin-left:-430px}#uvod .t text{font-size:30px}}
-@media (prefers-reduced-motion:reduce){#uvod *{animation:none!important;translate:none!important}}
-#uc{position:absolute;left:50%;translate:-50% 0;top:calc(clamp(56px,15vh,170px) + clamp(100px,8.4vw,130px));width:max-content;max-width:calc(100% - 48px);text-align:center;color:#fff;font-size:17px;text-shadow:0 1px 12px #3a1f0d}
+/* Uvodni ekran: snimak, tamni preliv odozdo i natpis. Staza izlazi iz zadnjeg "a". Gasi se kad #uc postane skriven */
+#uvod{position:fixed;inset:0;z-index:40;overflow:hidden;background:#20231a;transition:opacity .7s ease,visibility 0s .7s}
+#uvod video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#uvod::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#12130ee6,#12130eb8 26%,#12130e5c 48%,#12130e00 74%)}
+#uvod .dol{position:absolute;z-index:2;left:50%;bottom:0;transform:translateX(-50%);width:min(620px,calc(100% - 48px));height:calc(clamp(300px,42vh,420px) + var(--gb))}
+#uvod h1{margin:0}
+.nat{display:block;width:100%;height:auto;overflow:visible}.nat .n1{stroke:var(--a)}.nat .n1 .i{fill:var(--a);stroke:none}.nat .n2,.nat .st{stroke:#fff}.nat .n2 .i{fill:#fff;stroke:none}
+.nat .st{stroke-linejoin:round;stroke-dasharray:1 1;animation:staza 3.2s .3s cubic-bezier(.45,.1,.4,1) both}@keyframes staza{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.nat g{animation:na .7s cubic-bezier(.2,.7,.2,1) both}@keyframes na{from{opacity:0}}
+#uvk{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(28px + var(--gb));min-width:230px;min-height:56px;border-radius:28px;animation:na .4s both}
+#uc{position:absolute;z-index:2;left:50%;transform:translateX(-50%);top:calc(20px + var(--gt));width:max-content;max-width:calc(100% - 48px);text-align:center;color:#fff;font-size:14px;font-weight:550;text-shadow:0 1px 8px #000a}
+#uvod:has(#uc[hidden]){opacity:0;visibility:hidden;pointer-events:none}
+@media(min-width:700px){#uvod .dol{--w:min(500px,56vh);width:var(--w);height:calc(var(--w)*1.05)}}
+@media(max-height:480px){#uvod .dol{left:max(32px,env(safe-area-inset-left));transform:none;width:min(340px,48vw);height:215px}#uvk{left:auto;right:max(32px,env(safe-area-inset-right));transform:none;position:fixed;width:auto}}
+/* ista staza kao uzorak na praznim stranama */
+.praz{position:relative;isolation:isolate}.praz::before{content:"";position:absolute;z-index:-1;inset:0 -20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' fill='none' stroke='%23f2f2ed' stroke-width='15'%3E%3Cpath d='M330-10V20C330 62 280 60 220 58S110 52 70 72 40 128 110 138 330 124 340 176 210 214 190 262V310'/%3E%3C/svg%3E") center/cover}.praz>.ik{background:var(--a)}

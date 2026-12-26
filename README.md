@@ -13,3 +13,5 @@ Podaci: © OpenStreetMap contributors (ODbL), Copernicus DEM (ESA/Airbus), Coper
 Prognoza: MET Norway. Slike `javno/foto/i-*.webp` su ilustracije napravljene u Magnificu, ne prikazuju stvarnu stazu i tako su označene.
 
 Poslije promjene paketa karte pokreni `alati/paketi.py`, da preuzimanje zna koje pakete ima.
+
+Uvodni ekran: `uvod-u.mp4` (telefon) i `uvod-s.mp4` (računar), natpis se pravi s `alati/natpis.py`.

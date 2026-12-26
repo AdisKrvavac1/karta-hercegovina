@@ -212,5 +212,7 @@ $('bs').onclick=()=>sloj($('sj').hidden);addEventListener('keydown',e=>{if(e.key
 // ---- 3D
 let d3=null;async function u3d(t){const D3=$('d3');D3.hidden=false;window.d3stop=false;window.d3zatvori=()=>{D3.hidden=true;window.d3stop=true;m.resize()};try{if(!d3){window.d3ruta=t.id;const[h,c]=await Promise.all(['3d/dio.html','3d/stil.css'].map(u=>fetch(B+u).then(r=>r.text())));$('css3d').textContent=c;D3.innerHTML=h;d3=await import(B+'3d/prikaz.js')}else await window.pr_.ruta(t.id)}catch(e){console.error(e);window.d3zatvori();javi('3D se nije pokrenuo. Provjeri vezu i probaj ponovo.')}}
 window.k_={NAV,SN,SP,OFF,ST_,kreni,odT,m,ture,idi,put,dodaj,PL,ST,FI,primijeni,sloj,u3d,lista,mjesto,snap,slike};
-put();m.once('idle',()=>{$('uc').hidden=true;window.gotovo=1});setTimeout(()=>{$('uc').hidden=true;window.gotovo=1},9000);m.on('error',e=>{console.warn(e.error&&e.error.message||e)});
+put();// karta je spremna: prvi put ostaje dobrodošlica s dugmetom, poslije se uvod sam skloni
+{let g=false;const D='dobrodosao',prvi=()=>{try{return!localStorage.getItem(D)&&/^(#\/?)?$/.test(location.hash)}catch(e){return false}},skloni=()=>{$('uc').hidden=true;setTimeout(()=>{$('uvv').pause();$('uvv').removeAttribute('src');$('uvod').remove()},900)},spremna=()=>{if(g)return;g=true;window.gotovo=1;setTimeout(()=>{if(!prvi())return skloni();$('uc').textContent='';$('uvk').hidden=false;$('uvk').focus({preventScroll:true,focusVisible:false});$('uvk').onclick=()=>{try{localStorage.setItem(D,1)}catch(e){}skloni()}},Math.max(0,2200-performance.now()))};m.once('idle',spremna);setTimeout(spremna,9000)}
+m.on('error',e=>{console.warn(e.error&&e.error.message||e)});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.warn('sw',e.message));
