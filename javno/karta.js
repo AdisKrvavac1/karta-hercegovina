@@ -57,14 +57,26 @@ addEventListener('resize',()=>snap($('pl').dataset.s));
 const sad=(...x)=>{$('sad').replaceChildren(...x.flat().filter(q=>q!==null&&q!==undefined&&q!==false&&q!==''));$('sad').scrollTop=0};
 const granice=c=>{const b=new ml.LngLatBounds(c[0],c[0]);c.forEach(q=>b.extend(q));return b},uokviri=c=>(mob()&&$('pl').dataset.s=='puno'&&snap('pola'),m.fitBounds(granice(c),{padding:mob()?{left:36,right:60,top:40,bottom:30}:60,duration:matchMedia('(prefers-reduced-motion:reduce)').matches?0:900,maxZoom:15.5}));
 // ---- pogledi. Svaka strana ima svoju adresu, pa dugme nazad na telefonu radi
-const idi=h=>{if(location.hash==h||(!location.hash&&h=='#/'))put();else location.hash=h},natrag=h=>()=>{const p=STOG.at(-2);if(p!==undefined&&(p===h||!h.endsWith('/tura')&&!h.startsWith('#/tura')))history.back();else idi(h)};
+const idi=h=>{if(location.hash==h||(!location.hash&&h=='#/'))put();else location.hash=h},natrag=h=>()=>{const p=STOG[MJ-1],o=location.hash;MJ>0&&!p.startsWith(o+'/')?history.back():zamijeni(h)},gore=h=>()=>STOG[MJ-1]===h?history.back():zamijeni(h);
 let otv=null,lsc=0,zadnjaTura=null;
 function pogled(v,strana,s='pola'){const b=document.body;if(b.dataset.v=='istrazi'&&b.classList.contains('strana'))lsc=$('sad').scrollTop;b.dataset.v=v;b.classList.toggle('strana',!!strana);$('dno').replaceChildren();$('vnat').hidden=true;const T={istrazi:'istrazi',tura:'istrazi',mjesto:'istrazi',zajednica:'zajednica',pravila:'zajednica',navigacija:'navigacija',planer:'navigacija'}[v]||(['sacuvano','lista'].includes(v)?'sacuvano':'profil');for(const a of $('tab').children)a.dataset.t==T?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
  PL.on=v=='planer';if(v!='tura'&&v!='mjesto')otv=null;src('izb',[]);src('cp',[]);src('poc',[]);crtajPl();pom.remove();pomIma=false;$('tl').hidden=true;snap(s)}
 function put(){if(document.body.classList.contains('nav'))return;const[a='',b='',c='']=location.hash.replace(/^#\/?/,'').split('/').map(x=>{try{return decodeURIComponent(x)}catch(e){return''}});document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(!$('sj').hidden)sloj(false);$('prolaz').hidden=true;
  if(a=='tura'){const t=ture.find(t=>t.id==b);if(t)return tura(t,c=='karta');javi('Te ture nema.');return lista()}
  if(a=='karta')return lista(true);if(a=='planer')return planer(b);if(a=='navigacija')return ST_.navigacija();if(a=='zajednica')return ZJ.strana(b);if(a=='pravila')return ZJ.pravila();if(a=='sacuvano')return ST_.sacuvano(b);if(a=='lista')return ST_.lista(b);if(a=='profil')return ST_.profil();if(a=='aktivnost')return ST_.aktivnost(b);lista()}
-const STOG=[location.hash];addEventListener('hashchange',()=>{const h=location.hash;if(STOG.at(-2)===h)STOG.pop();else STOG.push(h);put()});
+// Prati istoriju ove kartice. Svaki unos nosi svoj broj, a spisak preživi i osvježavanje stranice
+let STOG=[],MJ=history.state?.i??-1;try{STOG=JSON.parse(sessionStorage.getItem('stog'))||[]}catch(e){}
+const zapisi=()=>{try{sessionStorage.setItem('stog',JSON.stringify(STOG))}catch(e){}},zamijeni=h=>{STOG[MJ]=h;history.replaceState({i:MJ},'',h);zapisi();put()};
+// Ko dođe pravo na unutrašnju stranu (link, ponovo otvorena aplikacija), nazad ga vodi na Istraži
+if(MJ<0||STOG[MJ]!==location.hash){const h=location.hash;MJ=0;STOG=[h];if(/^#\/./.test(h)){const L=['#/',...(/^#\/tura\/.+\/karta$/.test(h)?[h.slice(0,-6)]:[]),h];STOG=L;L.forEach((x,i)=>history[i?'pushState':'replaceState']({i},'',x));MJ=L.length-1}else history.replaceState({i:0},'');zapisi()}
+const uNav=()=>document.body.classList.contains('nav'),navCeka=()=>{const z=NAV.stanje();return document.body.classList.contains('snima')||(z?z.vr=='hod'&&!z.proba:/Sačuvaj aktivnost/.test($('nav').textContent))};
+addEventListener('popstate',()=>{const s=history.state;if(s?.i===undefined){if(STOG[MJ]!==location.hash)STOG.length=++MJ;STOG[MJ]=location.hash;history.replaceState({i:MJ},'');zapisi();return put()}
+ const unazad=s.i<MJ,t=tiho;MJ=s.i;tiho=false;if(t&&!uNav()&&!s.nav)return; // isti prikaz, obrazac za čuvanje ostaje otvoren
+ if(uNav()){if(!unazad)return;if(navCeka()){dodajNav();javi('Praćenje je uključeno. Prvo dodirni „Završi“.')}else NAV.kraj();return}
+ if(s.nav)return history.back();put()});
+// „Kreni“, probno hodanje i snimanje dobiju svoj unos, pa dugme nazad na telefonu zatvara njih, a ne stranu ispod
+const dodajNav=()=>{STOG.length=++MJ;STOG[MJ]=location.hash;history.pushState({i:MJ,nav:1},'');zapisi()};
+let tiho=false;{let bio=false;new MutationObserver(()=>{const n=uNav();if(n==bio)return;bio=n;if(n)dodajNav();else if(history.state?.nav){tiho=true;history.back()}}).observe(document.body,{attributeFilter:['class']})}
 // ---- ture: spisak, kategorije, filteri
 const TEZ={lagana:1,umjerena:2,zahtjevna:3,autom:4},vel=s=>s[0].toUpperCase()+s.slice(1),tekst=t=>[t.n,t.opis,...t.cp.map(c=>c.t)].join(' '),kruzna=t=>met(t.g[0],t.g.at(-1))<400;
 const met=(a,b)=>Math.hypot((a[0]-b[0])*111320*Math.cos((a[1]+b[1])/2*Math.PI/180),(a[1]-b[1])*111130);
@@ -134,7 +146,7 @@ function tura(t,karta){pogled('tura',!karta,karta?'malo':'pola');otv=t;zadnjaTur
   el('h2',{},'Slične ture u blizini'),el('div',{class:'niz'},...blizu.map(([d,x])=>kartica(x,`${km(d/1000)} od ove ture`))),
   el('p',{class:'iz'},`Trasa: ${(t.izv||[]).join(', ')}.${t.prib?' Trasa je približna.':''} Podaci o minama su nepotpuni, drži se označene staze.`)));
  const pr=el('button',{class:'gl',on:{click:()=>SP.stanje.preuzeto[t.id]?kreni(odT(t),'izbor'):skini(t)}});
- $('dno').replaceChildren(pratiSk(t,pr,(p,g)=>{pr.disabled=p!==null;pr.replaceChildren(ik(g?'nav':'pre'),p!==null?`Preuzimam ${Math.round(p*100)} %`:g?'Kreni':'Preuzmi')}),karta?el('button',{class:'sek smob',on:{click:natrag(h0)}},ik('lis'),'Detalji'):el('button',{class:'sek smob',on:{click:()=>idi(h0+'/karta')}},ik('map'),'Karta'),el('button',{class:'sek sdes',on:{click:()=>kreni(odT(t),'pregled')}},ik('pla'),'Pregledaj rutu'));
+ $('dno').replaceChildren(pratiSk(t,pr,(p,g)=>{pr.disabled=p!==null;pr.replaceChildren(ik(g?'nav':'pre'),p!==null?`Preuzimam ${Math.round(p*100)} %`:g?'Kreni':'Preuzmi')}),karta?el('button',{class:'sek smob',on:{click:gore(h0)}},ik('lis'),'Detalji'):el('button',{class:'sek smob',on:{click:()=>idi(h0+'/karta')}},ik('map'),'Karta'),el('button',{class:'sek sdes',on:{click:()=>kreni(odT(t),'pregled')}},ik('pla'),'Pregledaj rutu'));
  $('vnat').hidden=!karta;if(karta)snap('malo');
  if(cilj&&karta){m.flyTo({center:cilj,zoom:14.500});cilj=null}else if(!mob()||karta)uokviri(t.g);
  prognoza(t.cp[0].p,t.cp[0].h).then(P=>{const[iz,za]=sunce(t.cp[0].p),hm=d=>d.toLocaleTimeString('bs',{hour:'2-digit',minute:'2-digit',hour12:false});vri.replaceChildren(el('ul',{},...P.map((d,i)=>{const[n,z]=znak(d.z);return el('li',{},el('b',{},i?['ned','pon','uto','sri','čet','pet','sub'][new Date(d.k+'T12:00').getDay()]:'Danas'),el('span',{title:n,role:'img','aria-label':n},ik(z)),el('span',{},Math.round(d.hi)+'°'),el('small',{},Math.round(d.lo)+'°'),el('small',{},d.mm>=.1?br(d.mm,1)+' mm':'suho'))})),el('p',{class:'sit'},`Na početku ture, ${br(t.cp[0].h)} m. Danas vjetar do ${br(P[0].v*3.6)} km/h, sunce od ${hm(iz)} do ${hm(za)}. `,t.max-t.cp[0].h>300?`Na ${br(t.max)} m je obično oko ${Math.round((t.max-t.cp[0].h)*.0065)}° hladnije. `:'',el('a',{href:'https://www.met.no/en',target:'_blank',rel:'noopener'},'Podaci: MET Norway')))},()=>vri.replaceChildren(el('p',{class:'sit'},'Prognoza trenutno nije dostupna.')))}
