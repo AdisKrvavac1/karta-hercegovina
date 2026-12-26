@@ -214,6 +214,7 @@ dl.n4 dt{font-size:14px;line-height:1.4;color:var(--m)}dl.n4 dd{margin:0;font-si
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 /* moja lokacija pri ulasku */
 .tusam{width:20px;height:20px;border-radius:50%;background:var(--a);border:3px solid #fff;box-shadow:0 0 0 1px rgb(32 35 26/.35),0 2px 8px rgb(32 35 26/.4);pointer-events:none}.nav .tusam{display:none}
+#mapa .maplibregl-user-location-dot,#mapa .maplibregl-user-location-dot::before{background-color:var(--a)}#mapa .maplibregl-user-location-dot-stale{background-color:#aaa}#mapa .maplibregl-user-location-accuracy-circle{background-color:rgb(255 139 26/.2)}
 
 /* zajednica */
 .oc{display:flex;align-items:center;gap:4px;font-size:14px;line-height:1.5;color:var(--m);font-variant-numeric:tabular-nums}.oc[hidden]{display:none}.oc b{font-weight:650;color:var(--t)}.oc svg{width:15px;height:15px;fill:var(--a);stroke:var(--ao);stroke-width:1.500}.reg+.oc{margin-top:6px;font-size:15px}
