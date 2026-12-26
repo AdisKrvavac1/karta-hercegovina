@@ -37,9 +37,9 @@ vec3 agx(vec3 c){ // AgX, srednje jaci kontrast kao na renderu
   c=15.5*x4*x2-40.14*x4*c+31.96*x4-6.868*x2*c+.4298*x2+.1191*c-.00232;
   c=pow(max(c,0.),vec3(1.26));float l=dot(c,vec3(.2126,.7152,.0722));c=l+1.10*(c-l);return clamp(I*c,0.,1.);}
 vec3 magla(vec3 c,vec3 p){float d=distance(p,kam);float a=max(p.y,0.),b=max(kam.y,0.),dy=b-a;if(abs(dy)<1.)dy=1.;float hf=(900.*(exp(-a/900.)-exp(-(a+dy)/900.))+1440.*(exp(-a/9000.)-exp(-(a+dy)/9000.)))/dy;float o=1.-exp(-d*hf/21000.);vec3 v=normalize(p-kam);float g=pow(max(dot(v,sun),0.),6.);return mix(c,hz*.43+sunC*.10*g,o);}
-// Svijetli izgled iz Tura Hercegovine: bijeli reljef, sivoplave sjene, magla u boji podloge #dde3ea
-const vec3 PZ=vec3(.867,.890,.918);
-vec3 svj(float l,float y){vec3 c=l<.5?mix(vec3(.40,.462,.553),vec3(.72,.765,.825),smoothstep(0.,.5,l)):mix(vec3(.72,.765,.825),vec3(1.),smoothstep(.45,.9,l));return mix(c,vec3(1.),.03+.16*smoothstep(900.,2100.,y)*step(.45,l));}
+// Iste boje kao mirna 2D karta: blijed teren #ebeee3, zelene sume, zelenosive sjene, voda #a8d6ee. Magla je u boji podloge
+const vec3 PZ=vec3(.902,.925,.890),SUM=vec3(.880,.965,.840),VODA=vec3(.659,.839,.933);
+vec3 svj(float l,float y){vec3 c=l<.5?mix(vec3(.40,.465,.415),vec3(.725,.770,.705),smoothstep(0.,.5,l)):mix(vec3(.725,.770,.705),vec3(.955,.965,.925),smoothstep(.45,.9,l));return mix(c,vec3(1.),.03+.16*smoothstep(900.,2100.,y)*step(.45,l));}
 vec4 vanS(vec3 c,vec3 p){float d=distance(p,kam),v=max(kam.y,0.);c*=mix(vec3(1.),sunC/dot(sunC,vec3(.333)),.03);return vec4(mix(c,PZ,(1.-exp(-d/(26000.+v*5.)))*.92),1.);}
 `;
 // ---- teren
@@ -109,18 +109,23 @@ c=mix(vec3(dot(c,vec3(.21,.72,.07))),c,1.25)*1.3;
  float nl=max(dot(Nn,sun),0.)*smoothstep(-.05,.12,dot(Ng,sun));
  vec3 L=sunC*nl*sj+amb*(.55+.45*Nn.y)*mix(ao,1.,.12)+sunC*.09*(1.-ao*.4)*(.6-.4*Nn.y);
  float nis=smoothstep(.25,.65,sun.y),l1=clamp(.70+(dot(normalize(Ng+Nn*.35),sun)-sun.y)*mix(.42,1.02,nis),0.,1.)*mix(mix(.88,.74,nis),1.,sj)*mix(.80,1.,ao);l1*=1.-.10*tr;vec3 r=svj(l1,wp.y);
- float iw=fwidth(wp.y),e1=abs(fract(wp.y/100.-.5)-.5)*100./max(iw,.001),e5=abs(fract(wp.y/500.-.5)-.5)*500./max(iw,.001);
- r=mix(r,vec3(.27,.38,.50),step(2.,wp.y)*max((1.-smoothstep(.4,1.4,e1))*(1.-smoothstep(12.,34.,iw))*.17,(1.-smoothstep(.5,1.7,e5))*(1.-smoothstep(50.,150.,iw))*.34));
 #if NIVO<2
- r=mix(r,vec3(.52,.68,.80),.8*smoothstep(.4,.6,n.b));
+ r*=mix(vec3(1.),SUM,smoothstep(.22,.60,tr));
+#else
+ {vec3 q=texture(cT,tuv).rgb;r*=mix(vec3(1.),SUM,smoothstep(.03,.12,(2.*q.g-q.r-q.b)/(q.r+q.g+q.b+.01)));}
 #endif
- r=mix(r,vec3(.785,.825,.872),1.-smoothstep(.2,1.2,wp.y));
+ float iw=fwidth(wp.y),e1=abs(fract(wp.y/100.-.5)-.5)*100./max(iw,.001),e5=abs(fract(wp.y/500.-.5)-.5)*500./max(iw,.001);
+ r=mix(r,vec3(.36,.45,.32),step(2.,wp.y)*max((1.-smoothstep(.4,1.4,e1))*(1.-smoothstep(12.,34.,iw))*.17,(1.-smoothstep(.5,1.7,e5))*(1.-smoothstep(50.,150.,iw))*.34));
+#if NIVO<2
+ r=mix(r,VODA,.9*smoothstep(.4,.6,n.b));
+#endif
+ r=mix(r,VODA,1.-smoothstep(.2,1.2,wp.y));
  o=vanS(r,wp);
 #if NIVO>=0
  if(rOn>.01){vec2 q=(wp.xz-rB.xy)/rB.zw,q2=(wp.xz-rB2.xy)/rB2.zw;bool u=q.x>0.&&q.y>0.&&q.x<1.&&q.y<1.;
-  if(u||(q2.x>0.&&q2.y>0.&&q2.x<1.&&q2.y<1.)){vec2 e=u?textureLod(rT,q,0.).rg:textureLod(rT2,q2,0.).rg;float a=clamp(D*rPx*4.6,2.6,u?40.:260.),b=a+max(a*.38,.7),w=max(D*rPx*1.2,.02);
-      vec3 k=mix(vec3(1.,.478,0.),vec3(.106,.110,.090),smoothstep(-.0012,.0012,rP-e.y));
-   o.rgb=mix(o.rgb,vec3(1.),.95*rOn*(1.-smoothstep(b-w,b+w,e.x)));
+  if(u||(q2.x>0.&&q2.y>0.&&q2.x<1.&&q2.y<1.)){vec2 e=u?textureLod(rT,q,0.).rg:textureLod(rT2,q2,0.).rg;float a=clamp(D*rPx*4.6,2.6,u?40.:260.),b=min(a+max(a*.38,.7),u?55.:285.),w=min(max(D*rPx*1.2,.02),u?4.:12.); // polje rute zna udaljenost samo do 60 m (daleko do 300 m)
+      vec3 k=mix(vec3(.373,.863,.333),vec3(.090,.318,.169),smoothstep(-.0012,.0012,rP-e.y));
+   o.rgb=mix(o.rgb,vec3(.090,.318,.169),.95*rOn*(1.-smoothstep(b-w,b+w,e.x)));
    o.rgb=mix(o.rgb,k,rOn*(1.-smoothstep(a-w,a+w,e.x)));
    float m=distance(wp.xz,rM.xy),R=clamp(D*rPx*11.,5.,600.)*rM.z,mw=max(D*rPx*1.2,.05);
    if(R>1.){o.rgb=mix(o.rgb,vec3(.106,.110,.090),1.-smoothstep(R-mw,R+mw,m));o.rgb=mix(o.rgb,vec3(1.),1.-smoothstep(R*.68-mw,R*.68+mw,m));}}}
@@ -232,7 +237,7 @@ function pripremiStabla(at){kvad=new THREE.PlaneGeometry(2,2);const zaj=ZAJ+'uni
  q=position.xy;wp=c+(rt*q.x+up*q.y)*SZ[r]*.5*s;float mx=fract(id.y*7.)<.5?-1.:1.;uvA=(vec2(k,float(r))+vec2(q.x*mx,-q.y)*.495+.5)/5.;n=normalize(vec3(0.,.55,0.)+rt*q.x*1.3+up*q.y*.9+v*.45);
  sj=dot(fract(id.z*vec3(1.,1./256.,1./65536.))*vec3(1.004),sw);ni=.72+.56*id.y;ao=id.w;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`,
  fragmentShader:ZAJ+`uniform sampler2D aT;in vec2 q,uvA;in vec3 wp,n;in float sj,ni,ao;out vec4 o;void main(){vec4 t=texture(aT,uvA);float lod=max(0.,log2(max(length(dFdx(uvA)),length(dFdy(uvA)))*1280.));float a=t.a*(1.+lod*.28);if(a<.45)discard;vec3 c=pow(t.rgb,vec3(2.2))*vec3(.60,.52,.56)*ni;
- float nl=dot(normalize(n),sun),w=max(nl*.75+.25,0.)*.95+pow(max(dot(normalize(wp-kam),sun),0.),3.)*.35;vec3 L=sunC*w*sj+amb*(.45+.55*smoothstep(-.6,.6,q.y))*ao*1.1;float l=clamp(.44+(nl*sj)*.34+q.y*.12+(ni-1.)*.22+(dot(t.rgb,vec3(.333))-.35)*.9,0.,1.)*mix(.78,1.,ao);o=vanS(mix(svj(l,0.),vec3(.60,.70,.74),.22),wp);o.a=clamp((a-.45)/max(fwidth(a),.0001)+.5,0.,1.);}`});
+ float nl=dot(normalize(n),sun),w=max(nl*.75+.25,0.)*.95+pow(max(dot(normalize(wp-kam),sun),0.),3.)*.35;vec3 L=sunC*w*sj+amb*(.45+.55*smoothstep(-.6,.6,q.y))*ao*1.1;float l=clamp(.44+(nl*sj)*.34+q.y*.12+(ni-1.)*.22+(dot(t.rgb,vec3(.333))-.35)*.9,0.,1.)*mix(.78,1.,ao);o=vanS(mix(svj(l,0.)*vec3(.86,.96,.81),vec3(.72,.80,.67),.25),wp);o.a=clamp((a-.45)/max(fwidth(a),.0001)+.5,0.,1.);}`});
  kamG=new THREE.IcosahedronGeometry(.5,1);{const p=kamG.attributes.position,r=rnd(5),pl=[...Array(9)].map(()=>[new THREE.Vector3(r()-.5,r()-.5,r()-.5).normalize(),.26+r()*.14]),v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);for(const[n,k]of pl){const e=v.dot(n)-k;if(e>0)v.addScaledVector(n,-e)}p.setXYZ(i,v.x*1.25,v.y*.8,v.z)}kamG.computeVertexNormals()}
  kamM=new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,uniforms:Z,vertexShader:ZAJ+`uniform mat4 viewMatrix,projectionMatrix;in vec3 position,normal;in vec4 ip,id;out vec3 wp,n;out float sj,ni,ao;void main(){float a=id.y*6.28,c=cos(a),s=sin(a);mat3 R=mat3(c,0.,s,0.,1.,0.,-s,0.,c);float k=ip.w*(1.-smoothstep(RT*.24,RT*.34,distance(kam,ip.xyz)));wp=ip.xyz+R*position*k;n=R*normal;sj=dot(fract(id.z*vec3(1.,1./256.,1./65536.))*vec3(1.004),sw);ni=id.x;ao=id.w;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`,
  fragmentShader:ZAJ+`in vec3 wp,n;in float sj,ni,ao;out vec4 o;void main(){vec3 N=normalize(n);vec3 L=sunC*max(dot(N,sun),0.)*sj+amb*(.55+.45*N.y)*ao;o=vanS(svj(clamp(.62+(dot(N,sun)-.5)*.6,0.,1.)*mix(.7,1.,sj)*mix(.8,1.,ao)*ni,wp.y),wp);}`})}
