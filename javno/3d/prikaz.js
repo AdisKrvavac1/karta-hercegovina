@@ -37,7 +37,10 @@ vec3 agx(vec3 c){ // AgX, srednje jaci kontrast kao na renderu
   c=15.5*x4*x2-40.14*x4*c+31.96*x4-6.868*x2*c+.4298*x2+.1191*c-.00232;
   c=pow(max(c,0.),vec3(1.26));float l=dot(c,vec3(.2126,.7152,.0722));c=l+1.10*(c-l);return clamp(I*c,0.,1.);}
 vec3 magla(vec3 c,vec3 p){float d=distance(p,kam);float a=max(p.y,0.),b=max(kam.y,0.),dy=b-a;if(abs(dy)<1.)dy=1.;float hf=(900.*(exp(-a/900.)-exp(-(a+dy)/900.))+1440.*(exp(-a/9000.)-exp(-(a+dy)/9000.)))/dy;float o=1.-exp(-d*hf/21000.);vec3 v=normalize(p-kam);float g=pow(max(dot(v,sun),0.),6.);return mix(c,hz*.43+sunC*.10*g,o);}
-vec4 van(vec3 c){return vec4(agx(c*eks*ton),1.);}
+// Svijetli izgled iz Tura Hercegovine: bijeli reljef, sivoplave sjene, magla u boji podloge #dde3ea
+const vec3 PZ=vec3(.867,.890,.918);
+vec3 svj(float l,float y){vec3 c=l<.5?mix(vec3(.40,.462,.553),vec3(.72,.765,.825),smoothstep(0.,.5,l)):mix(vec3(.72,.765,.825),vec3(1.),smoothstep(.45,.9,l));return mix(c,vec3(1.),.03+.16*smoothstep(900.,2100.,y)*step(.45,l));}
+vec4 vanS(vec3 c,vec3 p){float d=distance(p,kam),v=max(kam.y,0.);c*=mix(vec3(1.),sunC/dot(sunC,vec3(.333)),.03);return vec4(mix(c,PZ,(1.-exp(-d/(26000.+v*5.)))*.92),1.);}
 `;
 // ---- teren
 const TV=ZAJ+`
@@ -105,20 +108,22 @@ c=mix(vec3(dot(c,vec3(.21,.72,.07))),c,1.25)*1.3;
 #endif
  float nl=max(dot(Nn,sun),0.)*smoothstep(-.05,.12,dot(Ng,sun));
  vec3 L=sunC*nl*sj+amb*(.55+.45*Nn.y)*mix(ao,1.,.12)+sunC*.09*(1.-ao*.4)*(.6-.4*Nn.y);
- vec3 r=c*L;
+ float nis=smoothstep(.25,.65,sun.y),l1=clamp(.70+(dot(normalize(Ng+Nn*.35),sun)-sun.y)*mix(.42,1.02,nis),0.,1.)*mix(mix(.88,.74,nis),1.,sj)*mix(.80,1.,ao);l1*=1.-.10*tr;vec3 r=svj(l1,wp.y);
+ float iw=fwidth(wp.y),e1=abs(fract(wp.y/100.-.5)-.5)*100./max(iw,.001),e5=abs(fract(wp.y/500.-.5)-.5)*500./max(iw,.001);
+ r=mix(r,vec3(.27,.38,.50),step(2.,wp.y)*max((1.-smoothstep(.4,1.4,e1))*(1.-smoothstep(12.,34.,iw))*.17,(1.-smoothstep(.5,1.7,e5))*(1.-smoothstep(50.,150.,iw))*.34));
 #if NIVO<2
- if(n.b>.4){vec3 v=normalize(wp-kam);float f=.03+.97*pow(1.-max(-v.y,0.),5.);r=mix(r,vec3(.010,.045,.045)*L*1.2+f*hz*.8,smoothstep(.4,.6,n.b));}
+ r=mix(r,vec3(.52,.68,.80),.8*smoothstep(.4,.6,n.b));
 #endif
- o=van(magla(r,wp));
+ r=mix(r,vec3(.785,.825,.872),1.-smoothstep(.2,1.2,wp.y));
+ o=vanS(r,wp);
 #if NIVO>=0
  if(rOn>.01){vec2 q=(wp.xz-rB.xy)/rB.zw,q2=(wp.xz-rB2.xy)/rB2.zw;bool u=q.x>0.&&q.y>0.&&q.x<1.&&q.y<1.;
   if(u||(q2.x>0.&&q2.y>0.&&q2.x<1.&&q2.y<1.)){vec2 e=u?textureLod(rT,q,0.).rg:textureLod(rT2,q2,0.).rg;float a=clamp(D*rPx*4.6,2.6,u?40.:260.),b=a+max(a*.38,.7),w=max(D*rPx*1.2,.02);
-   float sv=.80+.20*clamp(dot(L,vec3(.3,.5,.2))/1.5,0.,1.);
-   vec3 k=mix(vec3(1.,.985,.94),vec3(1.,.70,.10),smoothstep(-.0012,.0012,rP-e.y));
-   o.rgb=mix(o.rgb,vec3(.05,.10,.09),.72*rOn*(1.-smoothstep(b-w,b+w,e.x)));
-   o.rgb=mix(o.rgb,k*sv,rOn*(1.-smoothstep(a-w,a+w,e.x)));
+      vec3 k=mix(vec3(.039,.482,.878),vec3(.024,.137,.263),smoothstep(-.0012,.0012,rP-e.y));
+   o.rgb=mix(o.rgb,vec3(1.),.95*rOn*(1.-smoothstep(b-w,b+w,e.x)));
+   o.rgb=mix(o.rgb,k,rOn*(1.-smoothstep(a-w,a+w,e.x)));
    float m=distance(wp.xz,rM.xy),R=clamp(D*rPx*11.,5.,600.)*rM.z,mw=max(D*rPx*1.2,.05);
-   if(R>1.){o.rgb=mix(o.rgb,vec3(1.),1.-smoothstep(R-mw,R+mw,m));o.rgb=mix(o.rgb,vec3(.86,.20,.10),1.-smoothstep(R*.68-mw,R*.68+mw,m));}}}
+   if(R>1.){o.rgb=mix(o.rgb,vec3(.024,.137,.263),1.-smoothstep(R-mw,R+mw,m));o.rgb=mix(o.rgb,vec3(.980,.863,.071),1.-smoothstep(R*.68-mw,R*.68+mw,m));}}}
 #endif
 }`;
 const NOF=`precision highp float;uniform highp sampler2D hT;uniform float N,P;out vec4 o;in vec2 u;
@@ -188,8 +193,8 @@ function zgrade(D,buf){const d=new DataView(buf);if(d.getUint32(0,true)!=0x41524
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(P),3));g.setAttribute('zu',new THREE.BufferAttribute(new Float32Array(N),2));const ib=new THREE.InterleavedBuffer(new Uint8Array(C),8);g.setAttribute('zc',new THREE.InterleavedBufferAttribute(ib,4,0,true));g.setAttribute('zs',new THREE.InterleavedBufferAttribute(ib,4,4,true));g.setIndex(new THREE.BufferAttribute(new Uint32Array(I),1));g.computeBoundingSphere();
  if(!zgM)zgM=new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,side:THREE.DoubleSide,uniforms:Z,vertexShader:ZAJ+`uniform mat4 modelMatrix,viewMatrix,projectionMatrix;in vec3 position;in vec2 zu;in vec4 zc,zs;out vec3 wp;out vec2 u;out vec4 c;out float sj;void main(){wp=(modelMatrix*vec4(position,1.)).xyz;u=zu;c=zc;sj=dot(zs.rgb,sw);gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`,
   fragmentShader:ZAJ+`in vec3 wp;in vec2 u;in vec4 c;in float sj;out vec4 o;void main(){vec3 N=normalize(cross(dFdx(wp),dFdy(wp)));if(dot(N,kam-wp)<0.)N=-N;vec3 k=c.rgb;float D=distance(wp,kam);
-  if(c.a>.5){vec2 f=fract(u/vec2(2.9,3.0)),w=fwidth(u)/2.9+.02;float p=smoothstep(.30-w.x,.30+w.x,f.x)*(1.-smoothstep(.70-w.x,.70+w.x,f.x))*smoothstep(.34-w.y,.34+w.y,f.y)*(1.-smoothstep(.80-w.y,.80+w.y,f.y));k=mix(k,vec3(.07,.09,.11),p*.85*(1.-smoothstep(500.,1500.,D)));k*=.72+.28*smoothstep(0.,4.,u.y);}
-  vec3 L=sunC*max(dot(N,sun),0.)*sj+amb*(.6+.4*N.y)*.95+sunC*.06;o=van(magla(k*L,wp));}`});
+  if(c.a>.5){vec2 f=fract(u/vec2(2.9,3.0)),w=fwidth(u)/2.9+.02;float p=smoothstep(.30-w.x,.30+w.x,f.x)*(1.-smoothstep(.70-w.x,.70+w.x,f.x))*smoothstep(.34-w.y,.34+w.y,f.y)*(1.-smoothstep(.80-w.y,.80+w.y,f.y));k=mix(k,vec3(.07,.09,.11),p*.85*(1.-smoothstep(500.,1500.,D)));k*=.72+.28*smoothstep(0.,4.,u.y);}k=vec3(dot(k,vec3(.333)));
+  vec3 L=sunC*max(dot(N,sun),0.)*sj+amb*(.6+.4*N.y)*.95+sunC*.06;float l=clamp(.60+(dot(N,sun)-.35)*.62,0.,1.)*mix(.7,1.,sj)*(c.a>.5?mix(.62,1.,smoothstep(.05,.30,k.r)):.92);o=vanS(svj(l,0.),wp);}`});
  const m=new THREE.Mesh(g,zgM);m.position.set(D.x,0,D.z);m.updateMatrixWorld();S.add(m);return m}
 // ---- izbor polja (quadtree)
 const fr=new THREE.Frustum(),pm=new THREE.Matrix4(),bx=new THREE.Box3();let brojPolja=0;
@@ -206,7 +211,7 @@ function polja(){K.updateMatrixWorld();pm.multiplyMatrices(K.projectionMatrix,K.
 function nebo(t){const m=new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,depthWrite:false,depthTest:true,side:THREE.BackSide,uniforms:{...Z,nT:{value:t}},
  vertexShader:'precision highp float;in vec3 position;uniform mat4 viewMatrix,projectionMatrix;out vec3 v;void main(){v=position;gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position*1000.,1.);gl_Position.z=gl_Position.w*.9999999;}',
  fragmentShader:ZAJ+`uniform sampler2D nT;in vec3 v;out vec4 o;void main(){vec3 d=normalize(v);float az=atan(d.x,-d.z),sa=atan(sun.x,-sun.z);float u=.594970703125+(az-sa)/6.2831853;vec2 q=vec2(u,(.5-asin(clamp(d.y,-1.,1.))/3.14159265)*1.92);
-  vec3 c=pow(textureLod(nT,vec2(q.x,min(q.y,.98)),0.).rgb,vec3(2.2))*3.*.86;c*=vec3(.92,1.02,1.05);c=mix(hz*.62,c,smoothstep(-.03,.24,d.y));float g=max(dot(d,sun),0.);c+=sunC*(.35*pow(g,24.)+.12*pow(g,5.))*(1.-.6*sun.y);o=van(c);}`});
+  vec3 c=pow(textureLod(nT,vec2(q.x,min(q.y,.98)),0.).rgb,vec3(2.2))*3.*.86;c*=vec3(.92,1.02,1.05);c=mix(hz*.62,c,smoothstep(-.03,.24,d.y));float g=max(dot(d,sun),0.);c+=sunC*(.35*pow(g,24.)+.12*pow(g,5.))*(1.-.6*sun.y);o=vec4(mix(PZ,vec3(.70,.785,.875),smoothstep(.02,.75,d.y)),1.);}`});
  const o=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),m);o.frustumCulled=false;o.renderOrder=9;S.add(o)}
 // ---- stabla i kamenje
 const CH=120,kom=new Map(),red=[];let drvM,kamM,kvad,kamG;
@@ -227,10 +232,10 @@ function pripremiStabla(at){kvad=new THREE.PlaneGeometry(2,2);const zaj=ZAJ+'uni
  q=position.xy;wp=c+(rt*q.x+up*q.y)*SZ[r]*.5*s;float mx=fract(id.y*7.)<.5?-1.:1.;uvA=(vec2(k,float(r))+vec2(q.x*mx,-q.y)*.495+.5)/5.;n=normalize(vec3(0.,.55,0.)+rt*q.x*1.3+up*q.y*.9+v*.45);
  sj=dot(fract(id.z*vec3(1.,1./256.,1./65536.))*vec3(1.004),sw);ni=.72+.56*id.y;ao=id.w;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`,
  fragmentShader:ZAJ+`uniform sampler2D aT;in vec2 q,uvA;in vec3 wp,n;in float sj,ni,ao;out vec4 o;void main(){vec4 t=texture(aT,uvA);float lod=max(0.,log2(max(length(dFdx(uvA)),length(dFdy(uvA)))*1280.));float a=t.a*(1.+lod*.28);if(a<.45)discard;vec3 c=pow(t.rgb,vec3(2.2))*vec3(.60,.52,.56)*ni;
- float nl=dot(normalize(n),sun),w=max(nl*.75+.25,0.)*.95+pow(max(dot(normalize(wp-kam),sun),0.),3.)*.35;vec3 L=sunC*w*sj+amb*(.45+.55*smoothstep(-.6,.6,q.y))*ao*1.1;o=van(magla(c*L,wp));o.a=clamp((a-.45)/max(fwidth(a),.0001)+.5,0.,1.);}`});
+ float nl=dot(normalize(n),sun),w=max(nl*.75+.25,0.)*.95+pow(max(dot(normalize(wp-kam),sun),0.),3.)*.35;vec3 L=sunC*w*sj+amb*(.45+.55*smoothstep(-.6,.6,q.y))*ao*1.1;float l=clamp(.44+(nl*sj)*.34+q.y*.12+(ni-1.)*.22+(dot(t.rgb,vec3(.333))-.35)*.9,0.,1.)*mix(.78,1.,ao);o=vanS(mix(svj(l,0.),vec3(.60,.70,.74),.22),wp);o.a=clamp((a-.45)/max(fwidth(a),.0001)+.5,0.,1.);}`});
  kamG=new THREE.IcosahedronGeometry(.5,1);{const p=kamG.attributes.position,r=rnd(5),pl=[...Array(9)].map(()=>[new THREE.Vector3(r()-.5,r()-.5,r()-.5).normalize(),.26+r()*.14]),v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);for(const[n,k]of pl){const e=v.dot(n)-k;if(e>0)v.addScaledVector(n,-e)}p.setXYZ(i,v.x*1.25,v.y*.8,v.z)}kamG.computeVertexNormals()}
  kamM=new THREE.RawShaderMaterial({glslVersion:THREE.GLSL3,uniforms:Z,vertexShader:ZAJ+`uniform mat4 viewMatrix,projectionMatrix;in vec3 position,normal;in vec4 ip,id;out vec3 wp,n;out float sj,ni,ao;void main(){float a=id.y*6.28,c=cos(a),s=sin(a);mat3 R=mat3(c,0.,s,0.,1.,0.,-s,0.,c);float k=ip.w*(1.-smoothstep(RT*.24,RT*.34,distance(kam,ip.xyz)));wp=ip.xyz+R*position*k;n=R*normal;sj=dot(fract(id.z*vec3(1.,1./256.,1./65536.))*vec3(1.004),sw);ni=id.x;ao=id.w;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`,
- fragmentShader:ZAJ+`in vec3 wp,n;in float sj,ni,ao;out vec4 o;void main(){vec3 N=normalize(n);vec3 L=sunC*max(dot(N,sun),0.)*sj+amb*(.55+.45*N.y)*ao;o=van(magla(vec3(.27,.255,.225)*ni*L,wp));}`})}
+ fragmentShader:ZAJ+`in vec3 wp,n;in float sj,ni,ao;out vec4 o;void main(){vec3 N=normalize(n);vec3 L=sunC*max(dot(N,sun),0.)*sj+amb*(.55+.45*N.y)*ao;o=vanS(svj(clamp(.62+(dot(N,sun)-.5)*.6,0.,1.)*mix(.7,1.,sj)*mix(.8,1.,ao)*ni,wp.y),wp);}`})}
 // ---- ruta: polje udaljenosti (m) i predjenog puta, iz stvarne staze
 let RU=null;
 function doRute(x,z){if(!RU)return 1e9;const i=((x-RU.x)/RU.p)|0,j=((z-RU.z)/RU.p)|0;return i<0||j<0||i>=RU.w||j>=RU.h?1e9:THREE.DataUtils.fromHalfFloat(RU.d[(j*RU.w+i)*2])}
