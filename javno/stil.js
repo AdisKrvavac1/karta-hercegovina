@@ -75,7 +75,7 @@ export function stil(){const S=[
  {id:'t-o',type:'line',source:'izb',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#1b1c17','line-width':z(9,5,13,8,17,13)}},
  {id:'t-i',type:'line',source:'izb',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['match',g('v'),'zracno','#ffffff','#ff7a00'],'line-width':z(9,3,13,5,17,9)}},
  {id:'t-pro',type:'line',source:'prod',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#ff7a00','line-width':z(9,3,13,5,17,9)}},
- {id:'t-trag',type:'line',source:'trag',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#1f6fe0','line-width':z(9,1.500,14,2.500,17,4)}},
+ {id:'t-trag',type:'line',source:'trag',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#ff7a00','line-width':z(9,1.500,14,2.500,17,4)}},
  {id:'t-nat',type:'line',source:'natrag',paint:{'line-color':'#c3261b','line-width':4,'line-dasharray':[1.500,1.200]}},
  {id:'t-s',type:'symbol',source:'izb',minzoom:12,layout:{'symbol-placement':'line','symbol-spacing':90,'icon-image':'str','icon-size':1.300}},
  V('izo-n','izo','symbol',{minzoom:13.2,filter:eq('m',1),layout:{'symbol-placement':'line','symbol-spacing':360,'text-field':['to-string',g('h')],'text-font':R,'text-size':10.500},paint:{'text-color':'#8a5526','text-halo-color':'#f6f3e6','text-halo-width':1.400}}),
