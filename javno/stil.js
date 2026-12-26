@@ -71,10 +71,10 @@ export function stil(){const S=[
  V('mar4','staza','line',{filter:['all',['!=',g('k'),'f'],['>=',['coalesce',g('sac'),0],4]],paint:{'line-color':'#111','line-width':z(10,1,13,2.200,16,3.600),'line-dasharray':[.8,1.300]}}),
  V('fer','staza','line',{filter:eq('k','f'),paint:{'line-color':'#8a1f8f','line-width':z(10,1.200,13,2.600,16,4.500),'line-dasharray':[1,.8]}}),
  V('dod','staza','line',{paint:{'line-color':'#000','line-opacity':0,'line-width':18}}),
- {id:'t-sve',type:'line',source:'ture',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#e0a100','line-width':z(9,1.500,13,4.500,16,8),'line-opacity':.0}},
- {id:'t-o',type:'line',source:'izb',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#13241f','line-width':z(9,5,13,8,17,13)}},
- {id:'t-i',type:'line',source:'izb',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['match',g('v'),'zracno','#ffffff','#ffc21f'],'line-width':z(9,3,13,5,17,9)}},
- {id:'t-pro',type:'line',source:'prod',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#ffb300','line-width':z(9,3,13,5,17,9)}},
+ {id:'t-sve',type:'line',source:'ture',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#ff7a00','line-width':z(9,1.500,13,4.500,16,8),'line-opacity':.0}},
+ {id:'t-o',type:'line',source:'izb',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#1b1c17','line-width':z(9,5,13,8,17,13)}},
+ {id:'t-i',type:'line',source:'izb',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':['match',g('v'),'zracno','#ffffff','#ff7a00'],'line-width':z(9,3,13,5,17,9)}},
+ {id:'t-pro',type:'line',source:'prod',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#ff7a00','line-width':z(9,3,13,5,17,9)}},
  {id:'t-trag',type:'line',source:'trag',layout:{'line-join':'round','line-cap':'round'},paint:{'line-color':'#1f6fe0','line-width':z(9,1.500,14,2.500,17,4)}},
  {id:'t-nat',type:'line',source:'natrag',paint:{'line-color':'#c3261b','line-width':4,'line-dasharray':[1.500,1.200]}},
  {id:'t-s',type:'symbol',source:'izb',minzoom:12,layout:{'symbol-placement':'line','symbol-spacing':90,'icon-image':'str','icon-size':1.300}},
@@ -95,7 +95,7 @@ export function stil(){const S=[
  V('selo','mjesto','symbol',{minzoom:9.8,filter:['in',g('k'),['literal',['village','hamlet','suburb']]],layout:{'symbol-sort-key':['match',g('k'),'village',0,1],'text-field':g('n'),'text-font':P,'text-size':zl(10,['match',g('k'),'village',11,10],15,['match',g('k'),'village',16.500,14]),'text-max-width':7},paint:{'text-color':'#26221c','text-halo-color':HB,'text-halo-width':1.700}}),
  V('grad','mjesto','symbol',{filter:['in',g('k'),['literal',['city','town']]],layout:{'text-field':g('n'),'text-font':B,'text-size':zl(7.5,11.5,9,14,14,24)},paint:{'text-color':'#1d1a16','text-halo-color':HB,'text-halo-width':2}}),
  {id:'t-poc',type:'symbol',source:'poc',layout:{'icon-image':['match',g('v'),'pjes','p-pjes','bicikl','p-bicikl','voda','p-voda','p-vino'],'icon-size':zl(9,.7,13,1),'icon-allow-overlap':true,'icon-ignore-placement':true,'icon-anchor':'bottom'}},
- {id:'t-cp',type:'circle',source:'cp',paint:{'circle-radius':z(10,3.500,15,7),'circle-color':'#fff','circle-stroke-color':'#13241f','circle-stroke-width':2.500}},
- {id:'t-cpn',type:'symbol',source:'cp',minzoom:10.5,layout:{'text-field':g('n'),'text-font':B,'text-size':13,'text-anchor':'left','text-offset':[.9,0],'text-max-width':9,'text-optional':true},paint:{'text-color':'#13241f','text-halo-color':'#fff','text-halo-width':2}}
+ {id:'t-cp',type:'circle',source:'cp',paint:{'circle-radius':z(10,3.500,15,7),'circle-color':'#fff','circle-stroke-color':'#1b1c17','circle-stroke-width':2.500}},
+ {id:'t-cpn',type:'symbol',source:'cp',minzoom:10.5,layout:{'text-field':g('n'),'text-font':B,'text-size':13,'text-anchor':'left','text-offset':[.9,0],'text-max-width':9,'text-optional':true},paint:{'text-color':'#1b1c17','text-halo-color':'#fff','text-halo-width':2}}
  ];return{version:8,sources:{p:{type:'raster',tiles:['k://p/{z}/{x}/{y}'],tileSize:512,minzoom:7,maxzoom:14,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, Copernicus DEM (ESA/Airbus), Sentinel‑2 2025'},s:{type:'raster',tiles:['k://s/{z}/{x}/{y}'],tileSize:512,minzoom:7,maxzoom:13},n:{type:'raster',tiles:['k://n/{z}/{x}/{y}'],tileSize:512,minzoom:7,maxzoom:13},v:{type:'vector',tiles:['k://v/{z}/{x}/{y}'],minzoom:7,maxzoom:14},ture:{type:'geojson',data:P0},izb:{type:'geojson',data:P0},cp:{type:'geojson',data:P0},poc:{type:'geojson',data:P0},prod:{type:'geojson',data:P0},trag:{type:'geojson',data:P0},natrag:{type:'geojson',data:P0}},layers:S}}
 export const P0={type:'FeatureCollection',features:[]};

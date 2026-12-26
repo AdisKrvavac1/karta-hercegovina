@@ -1,4 +1,4 @@
-#d3{--b:#fff;--t:#062343;--m:#4a5a6e;--a:#062343;--sj:0 1px 2px #0623431a,0 18px 48px -12px #06234355}
+#d3{--b:#fff;--t:#1b1c17;--m:#5c5e55;--a:#1b1c17;--sj:0 1px 2px #1b1c171a,0 18px 48px -12px #1b1c1755}
 #d3{color:var(--t);font:16px/1.4 Inter,system-ui,sans-serif}
 #d3 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none}
 #d3 header{position:fixed;left:max(14px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));z-index:2;pointer-events:none;text-shadow:0 0 3px #fff,0 0 7px #fff,0 0 12px #fff}
@@ -9,10 +9,10 @@
 #d3 #pogledi{bottom:calc(env(safe-area-inset-bottom) + 38px)}
 #d3 #svjetlo{bottom:calc(env(safe-area-inset-bottom) + 92px)}
 #d3 button{pointer-events:auto;flex:none;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--b);color:var(--t);font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:background .15s}
-#d3 nav button{box-shadow:0 1px 2px #0623431a,0 8px 24px -8px #06234340}
-#d3 button:hover{background:#e6ecf3}
-#d3 button:focus-visible{outline:2px solid #0a7be0;outline-offset:2px}
-#d3 footer{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:2;font-size:11px;line-height:1.3;pointer-events:none;color:#33465e;text-shadow:0 0 3px #fff,0 0 6px #fff}
+#d3 nav button{box-shadow:0 1px 2px #1b1c171a,0 8px 24px -8px #1b1c1740}
+#d3 button:hover{background:#e9e9e2}
+#d3 button:focus-visible{outline:2px solid #1b1c17;outline-offset:2px}
+#d3 footer{position:fixed;left:14px;right:14px;bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:2;font-size:11px;line-height:1.3;pointer-events:none;color:#5c5e55;text-shadow:0 0 3px #fff,0 0 6px #fff}
 @media(max-width:760px){#d3 #pogledi{bottom:calc(env(safe-area-inset-bottom) + 58px)}
 #d3 #svjetlo{bottom:calc(env(safe-area-inset-bottom) + 110px)}
 }
@@ -22,28 +22,28 @@
 #d3 #izbor>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
 #d3 #izbor h2{margin:0;font-size:24px;line-height:1.12;font-weight:500;letter-spacing:-.03em}
 #d3 #izbor p{margin:10px 0 0;font-size:13px}
-#d3 #zizb{background:#e6ecf3;padding:0 14px}
+#d3 #zizb{background:#e9e9e2;padding:0 14px}
 #d3 #lista{display:grid;gap:6px}
-#d3 #lista button{display:block;width:100%;text-align:left;border-radius:10px;padding:9px 12px;background:#f3f5f8}
-#d3 #lista button:hover{background:#e6ecf3}
+#d3 #lista button{display:block;width:100%;text-align:left;border-radius:10px;padding:9px 12px;background:#f2f2ed}
+#d3 #lista button:hover{background:#e9e9e2}
 #d3 #lista b{display:block;font-weight:600}
 #d3 #lista span{font-size:14px;font-variant-numeric:tabular-nums}
 @media(max-width:760px){#d3.izb #svjetlo{display:none}
 }
 #d3 #vrste{display:flex;gap:6px;margin-bottom:10px}
-#d3 #vrste button{flex:1;padding:0 6px;font-size:14px;background:#f3f5f8}
+#d3 #vrste button{flex:1;padding:0 6px;font-size:14px;background:#f2f2ed}
 #d3 #vrste button[aria-pressed=true]{background:var(--a)}
 #d3 #izbor #gr{margin:0 0 8px;color:#c4210f}
 #d3 #izbor #gr:empty{display:none}
 #d3 #lista button[aria-busy]{opacity:.55}
 #d3 .v.m{font-size:15px;font-weight:600}
 #d3 .v.m::after{border-radius:50%;transform:none}
-#d3 #rnap{background:#fdf6c4;border-radius:8px;padding:8px 12px;margin-top:10px}
+#d3 #rnap{background:#ffe9d1;border-radius:8px;padding:8px 12px;margin-top:10px}
 #d3 #nat{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
 #d3 .v{position:absolute;left:0;top:0;font-size:13px;line-height:1.15;font-weight:600;color:var(--t);text-align:center;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 7px #fff,0 0 12px #fff;transition:opacity .25s;will-change:transform}
 #d3 .v span{display:block;font-weight:500;font-variant-numeric:tabular-nums}
-#d3 .v::after{content:"";display:block;width:6px;height:6px;margin:3px auto 0;background:#fff;transform:rotate(45deg);box-shadow:0 0 0 2px #062343}
-#d3 .v.r::after{width:10px;height:10px;border-radius:50%;background:#fadc12}
+#d3 .v::after{content:"";display:block;width:6px;height:6px;margin:3px auto 0;background:#fff;transform:rotate(45deg);box-shadow:0 0 0 2px #1b1c17}
+#d3 .v.r::after{width:10px;height:10px;border-radius:50%;background:#ff8b1a}
 #d3 #ploca h2{margin:0;font-size:24px;line-height:1.12;font-weight:500;letter-spacing:-.03em}
 #d3 #ploca p{margin:6px 0 0;font-size:14px;color:var(--m)}#d3 #ploca #rnap{color:var(--t);margin-top:10px}
 #d3 #uzivo{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:10px;font-variant-numeric:tabular-nums;font-weight:600}
@@ -52,10 +52,10 @@
 #d3 #prof{position:relative;height:74px;margin:6px 0 10px}
 #d3 #prof svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 #d3 #prof input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:none}
-#d3 #prof:focus-within{outline:2px solid #0a7be0;outline-offset:2px;border-radius:4px}
+#d3 #prof:focus-within{outline:2px solid #1b1c17;outline-offset:2px;border-radius:4px}
 #d3 #dug{display:flex;gap:8px}
-#d3 #dug button{background:#fff;box-shadow:inset 0 0 0 1px #bcc5d1;border-radius:12px;min-height:48px;padding:0 14px}#d3 #dug button:hover{background:#f3f5f8}
-#d3 #dug #kreni{flex:1;background:#0d823f;color:#fff;font-weight:600;box-shadow:0 6px 16px -6px #0d823f99}#d3 #dug #kreni:hover{background:#0a6d34}
+#d3 #dug button{background:#fff;box-shadow:inset 0 0 0 1px #c9cac1;border-radius:12px;min-height:48px;padding:0 14px}#d3 #dug button:hover{background:#f2f2ed}
+#d3 #dug #kreni{flex:1;background:#ff8b1a;color:#1b1c17;font-weight:600}#d3 #dug #kreni:hover{background:#f67c05}
 #d3.ruta #pogledi{display:none}
 #d3.ruta #svjetlo{bottom:calc(env(safe-area-inset-bottom) + var(--pl,240px) + 46px)}
 #d3 #bruta{background:var(--a);color:#fff;font-weight:600}
@@ -67,8 +67,8 @@
 #d3 #izbor{bottom:calc(env(safe-area-inset-bottom) + 12px)}
 }
 #d3 #traka{position:fixed;left:14px;right:14px;top:50%;z-index:3;max-width:420px;margin:0 auto}
-#d3 #traka i{display:block;height:6px;margin-top:10px;border-radius:3px;background:#c3ccd7}
-#d3 #traka b{display:block;height:6px;width:0;border-radius:3px;background:#0a7be0}
+#d3 #traka i{display:block;height:6px;margin-top:10px;border-radius:3px;background:#c9cac1}
+#d3 #traka b{display:block;height:6px;width:0;border-radius:3px;background:#ff8b1a}
 #d3 #traka[hidden]{display:none}
 
 #d3 nav button[aria-pressed=true],#d3 #vrste button[aria-pressed=true]{background:var(--a);color:#fff}#d3 #bruta,#d3 #pogledi{display:none}
